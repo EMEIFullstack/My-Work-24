@@ -3,6 +3,7 @@ import React from 'react'
 import { HomeWrapper } from '../../HomeWrapper/HomeWrapper';
 import QuestionsSec from '../../Components/FAQs/QuestionsSec';
 import NewsSlider from '../../Components/News/NewsSlider';
+import Hero from '../../Components/Hero/Hero';
 
 
 function Home() {
@@ -30,6 +31,7 @@ function Home() {
   return (
     <HomeWrapper>
         <Box fontFamily="Montserrat">
+            <Hero/>
             <Container fixed>
             <Typography variant="h3" align='center'>
                 Frequently Asked{" "} <span className='span'>Questions

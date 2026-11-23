@@ -2,9 +2,9 @@ import  { useState } from 'react';
 import { Container, Box, Tabs, Tab } from '@mui/material';
 
 // --- Custom Components ---
-import WaveTitle from '../components/common/WaveTitle';
-import PrimaryButton from '../components/common/PrimaryButton';
-import LearnMoreBtn from '../components/common/LearnMoreBtn';
+import WaveTitle from '../Components/common/WaveTitle';
+import PrimaryButton from '../Components/common/PrimaryButton';
+import LearnMoreBtn from '../Components/common/LearnMoreBtn';
 
 // --- Assets / Images Import ---
 import heatingImg from '../assets/heating.png';
