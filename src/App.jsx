@@ -14,8 +14,10 @@ import Login from "./Pages/Auth/Login";
 import ForgotPassword from "./Pages/Auth/ForgotPassword";
 import NewPassword from "./Pages/Auth/NewPassword";
 import UserProfile from "./Components/Auth/UserProfile/UserProfile";
-import MyJobProjects from "./Dashboard/MyJobProjects";
-
+import MyJobProjects from "./Dashboard/MyJobProjects(msg-counter)";
+import MyJobProjectOverview from "./Dashboard/MyJobProjectOverview";
+import MyJobProjectProposal from "./Dashboard/MyJobProjectProposal";
+import MyJobProjectMessage from "./Dashboard/MyJobProjectMessage";
 function App() {
   return (
     <div>
@@ -49,6 +51,9 @@ function App() {
          
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/jobproject" element={<MyJobProjects/>} /> 
+          <Route path="/jobprojectoverview" element={<MyJobProjectOverview/>} />
+          <Route path="/jobproposaltab" element={<MyJobProjectProposal/>} />
+          <Route path="/jobmsgproposal" element={<MyJobProjectMessage/>} />
         </Routes>
         <Footer />
       </Router>
