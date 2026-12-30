@@ -32,7 +32,7 @@ const menu = [
   { name: "Home", path: "/" },
   { name: "Our Services", path: "/" },
   { name: "About Us", path: "/aboutus" },
-  { name: "News", path: "" },
+  { name: "News", path: "/news" },
   { name: "Contact Us", path: "/contactus" },
   { name: "FAQ", path: "/" },
 ];

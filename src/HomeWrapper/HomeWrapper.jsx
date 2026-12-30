@@ -139,6 +139,7 @@ img.shape {
     text-decoration: underline;
     text-decoration-color: #00CD64;
     text-decoration-style: wavy;
+    /* padding-top: 100px; */
 }
 
 .news-flex{
@@ -168,7 +169,7 @@ img.elipse {
 .search{
     position: relative;
     text-align: center;
-    padding: 44px 0;
+    padding-bottom: 44px;
 }
 
 .input {
@@ -205,7 +206,7 @@ img.elipse {
     color: black;
     position: absolute;
     left: 68%;
-    top: 34%;
+    top: 10%;
     text-transform: capitalize;
     font-size: 16px;
     width: 109px;
