@@ -1,5 +1,4 @@
 
-import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // 1. Import all your pages (Yours and Sagarika's)
