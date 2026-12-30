@@ -1,9 +1,10 @@
-import Homepage from "../../Components/Homepage/Homepage"
+import Newsfaq from "../../Components/Newsfaq/Newsfaq"
+
 
 function Home() {
   return (
     <>
-        <Homepage />
+        <Newsfaq />
     </>
   )
 }

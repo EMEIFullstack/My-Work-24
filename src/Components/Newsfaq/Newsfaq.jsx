@@ -1,11 +1,11 @@
 import { Box, Button, Container, Typography } from '@mui/material'
 import React from 'react'
 import { HomeWrapper } from '../../HomeWrapper/HomeWrapper';
-import QuestionsSec from '../../Components/FAQs/QuestionsSec';
-import NewsSlider from '../../Components/News/NewsSlider';
+import QuestionsSec from '../FAQs/QuestionsSec';
+import NewsSlider from '../News/NewsSlider';
 
 
-function Homepage() {
+function Newsfaq() {
 
     const data = [
         {
@@ -58,4 +58,4 @@ function Homepage() {
   )
 }
 
-export default Homepage
+export default Newsfaq
