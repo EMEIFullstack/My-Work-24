@@ -1,9 +1,10 @@
+import Hero from "../../Components/Hero/Hero"
 import Newsfaq from "../../Components/Newsfaq/Newsfaq"
 
 function Home() {
   return (
     <>
-        <Newsfaq/>
+    <Hero/>
     </>
   )
 }

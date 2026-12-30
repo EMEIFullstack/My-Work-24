@@ -21,6 +21,7 @@ import MyJobProjects from "./Dashboard/MyJobProjects(msg-counter)";
 import MyJobProjectOverview from "./Dashboard/MyJobProjectOverview";
 import MyJobProjectProposal from "./Dashboard/MyJobProjectProposal";
 import MyJobProjectMessage from "./Dashboard/MyJobProjectMessage";
+import Newsfaq from "./Components/Newsfaq/Newsfaq";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
               <Home />
               <ServicesSection />
               <HowItWork />
+              <Newsfaq/>
             </>
           }
         />

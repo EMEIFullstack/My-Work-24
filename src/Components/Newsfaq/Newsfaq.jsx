@@ -30,7 +30,6 @@ function Newsfaq() {
 
   return (
     <HomeWrapper>
-        <Hero/>
         <Box fontFamily="Montserrat">
             <Container fixed>
             <Typography variant="h3" align='center'>
