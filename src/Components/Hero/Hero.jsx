@@ -2,13 +2,12 @@ import { Box, Container, Skeleton, Typography } from "@mui/material";
 import styled from "@emotion/styled";
 import { useQuery } from "@tanstack/react-query";
 
+import { fetchBanners } from "../../Apis/Api";
 import SearchBar from "../SearchBar/SearchBar";
 import HeroImage from "../../assets/hero.png";
 import YellowGraphic from "../../assets/yellow-graphic.png";
 import GreenWave from "../../assets/green-wave.png";
 import WaveTitle from "../common/WaveTitle";
-
-const BANNER_API_URL = "http://localhost:5000/api/banner/";
 
 const fallbackHeroData = {
   line1: "Construction",
@@ -18,15 +17,6 @@ const fallbackHeroData = {
   description:
     "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
   image: HeroImage,
-};
-
-const fetchBanner = async () => {
-  const response = await fetch(BANNER_API_URL);
-  if (!response.ok) {
-    throw new Error(`Banner fetch failed: ${response.status}`);
-  }
-  const json = await response.json();
-  return Array.isArray(json?.data) ? json.data : [];
 };
 
 const HeroSkeleton = () => (
@@ -383,7 +373,8 @@ const HeroWrapper = styled(Box)`
 const Hero = () => {
   const { data: banners = [], isLoading } = useQuery({
     queryKey: ["home", "banner"],
-    queryFn: fetchBanner,
+    queryFn: ({ signal }) => fetchBanners({ signal }),
+    select: (json) => (Array.isArray(json?.data) ? json.data : []),
     retry: 1,
   });
 

@@ -1,4 +1,5 @@
-
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Box,
   Container,
@@ -7,18 +8,17 @@ import {
   Avatar,
   Rating,
   Paper,
+  Skeleton,
   styled,
 } from "@mui/material";
+
+import { fetchHowItWorks } from "../../Apis/Api";
 
 import workPortal from "../../assets/icons/work-portal.png";
 import workJob from "../../assets/icons/work-job.png";
 import workClient from "../../assets/icons/work-client.png";
-
 import womanImg from "../../assets/woman.png";
 
-
-
-// Local heading component: avoids the unresolved SectionHeading import.
 const SectionHeading = ({ line2, highlight }) => (
   <Box sx={{ mb: 1 }}>
     <Typography
@@ -40,49 +40,20 @@ const SectionHeading = ({ line2, highlight }) => (
   </Box>
 );
 
-/* =========================
-   COLOR TOKENS
-========================= */
-
 const primaryGreen = "#00c853";
 const textDark = "#0a171c";
 const textGray = "#788896";
 const borderColor = "#e1e9ec";
 
-/* =========================
-   SECTION DATA
-========================= */
+const fallbackIcons = [workPortal, workJob, workClient];
 
-const sectionData = {
+const staticVisualData = {
   heading: {
     line2: "How It",
     highlight: "Works",
   },
-
   subtitle:
     "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-
-  steps: [
-    {
-      icon: workPortal,
-      title: "Register Our Portal",
-      description:
-        "It is a long established fact that a reader will be distracted by the readable",
-    },
-    {
-      icon: workJob,
-      title: "Post Your Jobs",
-      description:
-        "It is a long established fact that a reader will be distracted by the readable",
-    },
-    {
-      icon: workClient,
-      title: "Get Construction Clients",
-      description:
-        "It is a long established fact that a reader will be distracted by the readable",
-    },
-  ],
-
   job: {
     title: "House Cleaning",
     time: "1 day ago",
@@ -90,27 +61,15 @@ const sectionData = {
       "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
     salary: "$24,000 - 30,000",
   },
-
   applicants: [
-    {
-      name: "Construction Service Provider",
-      rating: 5,
-    },
-    {
-      name: "Construction Service Provider",
-      rating: 5,
-    },
+    { name: "Construction Service Provider", rating: 5 },
+    { name: "Construction Service Provider", rating: 5 },
   ],
-
   image: {
     src: womanImg,
     alt: "Professional Woman",
   },
 };
-
-/* =========================
-   STYLED COMPONENT
-========================= */
 
 const HowItWorkWrapper = styled(Box)`
   position: relative;
@@ -118,10 +77,6 @@ const HowItWorkWrapper = styled(Box)`
   padding: 70px 0 60px;
   background: #ffffff;
   overflow: hidden;
-
-  /* =========================================
-     MAIN CONTAINER
-  ========================================= */
 
   .how-it-work-container {
     position: relative;
@@ -132,10 +87,6 @@ const HowItWorkWrapper = styled(Box)`
     align-items: center;
     justify-content: center;
   }
-
-  /* =========================================
-     LEFT SIDE
-  ========================================= */
 
   .left-content {
     position: relative;
@@ -148,21 +99,15 @@ const HowItWorkWrapper = styled(Box)`
     max-width: 440px;
     margin-top: 12px;
     margin-bottom: 28px;
-
     color: ${textGray};
     font-size: 13px;
     line-height: 1.6;
     font-weight: 400;
   }
 
-  /* =========================================
-     STEP CARDS
-  ========================================= */
-
   .steps-container {
     width: 100%;
     max-width: 480px;
-
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -170,19 +115,13 @@ const HowItWorkWrapper = styled(Box)`
 
   .step-card {
     width: 100%;
-
     display: flex;
     align-items: center;
-
     padding: 16px 20px;
-
     border: 1px solid ${borderColor};
     border-radius: 20px;
-
     background: #ffffff;
-
     box-shadow: 0 4px 16px rgba(10, 23, 28, 0.03);
-
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
@@ -193,19 +132,12 @@ const HowItWorkWrapper = styled(Box)`
     }
   }
 
-  /* =========================================
-     ICON & BLOB
-  ========================================= */
-
   .icon-wrapper {
     position: relative;
-
     width: 54px;
     height: 54px;
     min-width: 54px;
-
     margin-right: 18px;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -214,10 +146,8 @@ const HowItWorkWrapper = styled(Box)`
   .blob-bg {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     background: #dcf5e7;
     border-radius: 50%;
   }
@@ -225,11 +155,10 @@ const HowItWorkWrapper = styled(Box)`
   .icon-wrapper img {
     position: relative;
     z-index: 2;
-
     width: 28px;
     height: 28px;
-
     object-fit: contain;
+    border-radius: 6px;
   }
 
   .step-text {
@@ -238,7 +167,6 @@ const HowItWorkWrapper = styled(Box)`
 
   .step-title {
     margin: 0;
-
     color: ${textDark};
     font-size: 16px;
     line-height: 1.35;
@@ -248,22 +176,15 @@ const HowItWorkWrapper = styled(Box)`
 
   .step-desc {
     max-width: 340px;
-
     margin-top: 4px;
-
     color: ${textGray};
     font-size: 12px;
     line-height: 1.5;
     font-weight: 400;
   }
 
-  /* =========================================
-     RIGHT VISUAL AREA
-  ========================================= */
-
   .visual-column {
     position: relative;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -271,28 +192,18 @@ const HowItWorkWrapper = styled(Box)`
 
   .visual-wrapper {
     position: relative;
-
     width: 500px;
     height: 470px;
-
     margin: 0 auto;
   }
 
-  /* =========================================
-     SOFT FEATHERED MINT GLOW
-  ========================================= */
-
   .green-spot-glow {
     position: absolute;
-
     top: 20px;
     right: -10px;
-
     width: 380px;
     height: 340px;
-
     border-radius: 50%;
-
     background: radial-gradient(
       circle at 50% 50%,
       rgba(130, 235, 184, 0.95) 0%,
@@ -300,61 +211,37 @@ const HowItWorkWrapper = styled(Box)`
       rgba(215, 252, 234, 0.2) 70%,
       rgba(255, 255, 255, 0) 100%
     );
-
     filter: blur(25px);
-
     z-index: 1;
     pointer-events: none;
   }
 
-  /* =========================================
-     DOT GRID
-  ========================================= */
-
   .dot-grid-bg {
     position: absolute;
-
     top: 35px;
     left: 115px;
-
     width: 48px;
     height: 48px;
-
     background-image: radial-gradient(
       ${primaryGreen} 1.1px,
       transparent 1.1px
     );
-
     background-size: 5px 5px;
-
     opacity: 0.7;
-
     z-index: 2;
   }
 
-  /* =========================================
-     HOUSE CLEANING CARD
-  ========================================= */
-
   .job-post-card {
     position: absolute;
-
     top: 78px;
     left: 50px;
-
     width: 250px;
     min-height: 105px;
-
     padding: 12px 14px;
-
     border-radius: 10px;
-
     border: 1px solid #edf1f3;
-
     background: #ffffff;
-
     box-shadow: 0 12px 28px rgba(15, 35, 45, 0.07);
-
     z-index: 3;
   }
 
@@ -362,31 +249,25 @@ const HowItWorkWrapper = styled(Box)`
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-bottom: 5px;
   }
 
   .job-title {
     color: ${textDark};
-
     font-size: 10px;
     font-weight: 700;
   }
 
   .time {
     color: #a0a8ae;
-
     font-size: 7px;
     font-weight: 400;
   }
 
   .job-desc {
     max-width: 210px;
-
     margin-bottom: 7px;
-
     color: ${textGray};
-
     font-size: 7px;
     line-height: 1.45;
   }
@@ -394,71 +275,43 @@ const HowItWorkWrapper = styled(Box)`
   .tag {
     display: inline-flex;
     align-items: center;
-
     padding: 3px 8px;
-
     border-radius: 10px;
-
     background: #e5f7eb;
-
     color: ${primaryGreen};
-
     font-size: 8px;
     font-weight: 700;
   }
 
-  /* =========================================
-     WOMAN
-  ========================================= */
-
   .person-img {
     position: absolute;
-
     bottom: 52px;
     right: 50px;
-
     width: auto;
     height: 425px;
-
     max-width: none;
-
     object-fit: contain;
-
     z-index: 5;
-
     pointer-events: none;
   }
 
-  /* =========================================
-     APPLICATIONS CARD
-  ========================================= */
-
   .applications-card {
     position: absolute;
-
     right: 8px;
     bottom: 5px;
-
     width: 265px;
-
     padding: 14px 15px 15px;
-
     border-radius: 14px;
-
     background: ${primaryGreen};
-
     box-shadow:
       0 18px 35px rgba(0, 200, 83, 0.25),
       0 8px 18px rgba(0, 200, 83, 0.12);
-
     z-index: 8;
   }
 
   .app-title {
     margin-bottom: 9px;
-
     color: #ffffff;
-
     font-size: 11px;
     line-height: 1.2;
     font-weight: 700;
@@ -466,20 +319,13 @@ const HowItWorkWrapper = styled(Box)`
 
   .applicant-item {
     width: 100%;
-
     min-height: 42px;
-
     display: flex;
     align-items: center;
-
     gap: 8px;
-
     padding: 7px 10px;
-
     margin-bottom: 7px;
-
     border-radius: 9px;
-
     background: #ffffff;
 
     &:last-child {
@@ -490,15 +336,12 @@ const HowItWorkWrapper = styled(Box)`
   .applicant-avatar {
     width: 27px;
     height: 27px;
-
     background: #bdbdbd;
   }
 
   .applicant-name {
     margin: 0;
-
     color: ${textDark};
-
     font-size: 8px;
     line-height: 1.2;
     font-weight: 700;
@@ -506,35 +349,23 @@ const HowItWorkWrapper = styled(Box)`
 
   .rating {
     margin-top: -2px;
-
     font-size: 11px;
-
     color: #ff9800;
   }
-
-  /* =========================================
-     CONCENTRIC WAVE DECORATIONS
-  ========================================= */
 
   .side-wave-left,
   .side-wave-right {
     position: absolute;
-
     top: 50%;
-
     width: 90px;
     height: 180px;
-
     transform: translateY(-50%);
-
     pointer-events: none;
-
     z-index: 1;
   }
 
   .side-wave-left {
     left: 0;
-
     background: radial-gradient(
       circle at 0% 50%,
       transparent 0px,
@@ -559,7 +390,6 @@ const HowItWorkWrapper = styled(Box)`
 
   .side-wave-right {
     right: 0;
-
     background: radial-gradient(
       circle at 100% 50%,
       transparent 0px,
@@ -581,10 +411,6 @@ const HowItWorkWrapper = styled(Box)`
       transparent 64px
     );
   }
-
-  /* =========================================
-     RESPONSIVE
-  ========================================= */
 
   @media (max-width: 1200px) {
     .visual-wrapper {
@@ -670,10 +496,8 @@ const HowItWorkWrapper = styled(Box)`
     .visual-wrapper {
       width: 390px;
       height: 390px;
-
       transform: scale(0.82);
       transform-origin: center top;
-
       margin-bottom: -60px;
     }
   }
@@ -687,25 +511,31 @@ const HowItWorkWrapper = styled(Box)`
   }
 `;
 
-/* =========================
-   COMPONENT
-========================= */
-
 const HowItWork = () => {
-  const { heading, subtitle, steps, job, applicants, image } = sectionData;
+  const { heading, subtitle, job, applicants, image } = staticVisualData;
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["how-it-works"],
+    queryFn: ({ signal }) => fetchHowItWorks({ signal }),
+    staleTime: 60 * 1000,
+  });
+
+  const steps = useMemo(() => {
+    const rawItems = data?.data?.items;
+    if (!Array.isArray(rawItems)) return [];
+
+    return rawItems
+      .filter((item) => item?.isActive !== false)
+      .sort((a, b) => (a?.stepNumber ?? 0) - (b?.stepNumber ?? 0));
+  }, [data]);
 
   return (
     <HowItWorkWrapper>
-      {/* Decorative concentric side wave elements */}
       <div className="side-wave-left" />
       <div className="side-wave-right" />
 
       <Container maxWidth="lg" className="how-it-work-container">
         <Grid container spacing={{ xs: 3, md: 5 }} className="main-grid">
-          {/* =================================
-              LEFT CONTENT
-          ================================= */}
-
           <Grid item xs={12} md={6}>
             <Box className="left-content">
               <SectionHeading
@@ -718,41 +548,87 @@ const HowItWork = () => {
               </Typography>
 
               <Box className="steps-container">
-                {steps.map((step, index) => (
-                  <Paper elevation={0} className="step-card" key={index}>
-                    <Box className="icon-wrapper">
-                      <Box className="blob-bg" />
-                      <img src={step.icon} alt={step.title} />
-                    </Box>
+                {isLoading &&
+                  [0, 1, 2].map((idx) => (
+                    <Paper elevation={0} className="step-card" key={idx}>
+                      <Skeleton
+                        variant="circular"
+                        width={54}
+                        height={54}
+                        sx={{ mr: "18px", flexShrink: 0 }}
+                      />
+                      <Box sx={{ width: "100%" }}>
+                        <Skeleton variant="text" width="55%" height={24} />
+                        <Skeleton variant="text" width="90%" height={18} />
+                      </Box>
+                    </Paper>
+                  ))}
 
-                    <Box className="step-text">
-                      <Typography variant="h6" className="step-title">
-                        {step.title}
-                      </Typography>
-
-                      <Typography variant="body2" className="step-desc">
-                        {step.description}
-                      </Typography>
-                    </Box>
+                {!isLoading && isError && (
+                  <Paper elevation={0} className="step-card">
+                    <Typography variant="body2" className="step-desc">
+                      Unable to load steps right now. Please try again shortly.
+                    </Typography>
                   </Paper>
-                ))}
+                )}
+
+                {!isLoading && !isError && steps.length === 0 && (
+                  <Paper elevation={0} className="step-card">
+                    <Typography variant="body2" className="step-desc">
+                      No active steps available.
+                    </Typography>
+                  </Paper>
+                )}
+
+                {!isLoading &&
+                  !isError &&
+                  steps.map((step, index) => {
+                    const fallbackSrc =
+                      fallbackIcons[index % fallbackIcons.length];
+                    const imgSrc = step.imageUrl?.trim()
+                      ? step.imageUrl
+                      : fallbackSrc;
+
+                    return (
+                      <Paper
+                        elevation={0}
+                        className="step-card"
+                        key={step._id || step.stepNumber || index}
+                      >
+                        <Box className="icon-wrapper">
+                          <Box className="blob-bg" />
+                          <img
+                            src={imgSrc}
+                            alt={step.title || `Step ${index + 1}`}
+                            onError={(e) => {
+                              if (e.currentTarget.src !== fallbackSrc) {
+                                e.currentTarget.src = fallbackSrc;
+                              }
+                            }}
+                          />
+                        </Box>
+
+                        <Box className="step-text">
+                          <Typography variant="h6" className="step-title">
+                            {step.title}
+                          </Typography>
+
+                          <Typography variant="body2" className="step-desc">
+                            {step.description}
+                          </Typography>
+                        </Box>
+                      </Paper>
+                    );
+                  })}
               </Box>
             </Box>
           </Grid>
 
-          {/* =================================
-              RIGHT VISUAL
-          ================================= */}
-
           <Grid item xs={12} md={6} className="visual-column">
             <Box className="visual-wrapper">
-              {/* Soft Feathered Mint Glow */}
               <Box className="green-spot-glow" />
-
-              {/* Dotted pattern */}
               <Box className="dot-grid-bg" />
 
-              {/* House Cleaning Card */}
               <Paper elevation={0} className="job-post-card">
                 <Box className="card-header">
                   <Typography className="job-title">{job.title}</Typography>
@@ -764,10 +640,8 @@ const HowItWork = () => {
                 <Box className="tag">💼 {job.salary}</Box>
               </Paper>
 
-              {/* Woman Image */}
               <img src={image.src} alt={image.alt} className="person-img" />
 
-              {/* Applications Card */}
               <Box className="applications-card">
                 <Typography className="app-title">Applications</Typography>
 
