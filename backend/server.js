@@ -11,6 +11,8 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/news', NewsRoute);
 app.use('/api/banner', CompanyRoute);
+app.use("/api/how-it-works", require("./Routes/howItWorksRoutes"));
+app.use("/api/faqs", require("./Routes/faqRoutes"));
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ ok: true, service: 'my-work-24-backend' });
