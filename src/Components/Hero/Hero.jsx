@@ -1,6 +1,6 @@
-
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Container, Skeleton, Typography } from "@mui/material";
 import styled from "@emotion/styled";
+import { useQuery } from "@tanstack/react-query";
 
 import SearchBar from "../SearchBar/SearchBar";
 import HeroImage from "../../assets/hero.png";
@@ -8,7 +8,9 @@ import YellowGraphic from "../../assets/yellow-graphic.png";
 import GreenWave from "../../assets/green-wave.png";
 import WaveTitle from "../common/WaveTitle";
 
-const heroData = {
+const BANNER_API_URL = "http://localhost:5000/api/banner/";
+
+const fallbackHeroData = {
   line1: "Construction",
   line2: "Service",
   highlight: "Marketplace",
@@ -18,6 +20,50 @@ const heroData = {
   image: HeroImage,
 };
 
+const fetchBanner = async () => {
+  const response = await fetch(BANNER_API_URL);
+  if (!response.ok) {
+    throw new Error(`Banner fetch failed: ${response.status}`);
+  }
+  const json = await response.json();
+  return Array.isArray(json?.data) ? json.data : [];
+};
+
+const HeroSkeleton = () => (
+  <Box className="heroMainLayout">
+    <Box className="heroWrapper">
+      <Box className="heroLeft">
+        <Box className="yellowGraphicWrapper">
+          <Skeleton variant="circular" width={52} height={52} />
+        </Box>
+        <Box className="heroTitleBox">
+          <Skeleton variant="text" height={56} width="72%" />
+          <Skeleton variant="text" height={56} width="88%" />
+          <Skeleton variant="text" height={56} width="55%" />
+          <Skeleton variant="text" height={22} width="80%" sx={{ mt: 2 }} />
+          <Skeleton variant="text" height={22} width="65%" />
+        </Box>
+      </Box>
+
+      <Box className="heroRight">
+        <Box className="imageFrame">
+          <Box className="imageBox">
+            <Skeleton
+              variant="rounded"
+              height={360}
+              sx={{ borderRadius: "34px", position: "relative", zIndex: 2 }}
+            />
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+
+    <Box className="searchBarRow">
+      <Skeleton variant="rounded" height={64} sx={{ borderRadius: "999px" }} />
+    </Box>
+  </Box>
+);
+
 const HeroWrapper = styled(Box)`
   .heroSection {
     position: relative;
@@ -25,19 +71,16 @@ const HeroWrapper = styled(Box)`
     background: #ffffff;
     font-family: "Plus Jakarta Sans", sans-serif !important;
 
-    /* 1. TOP-LEFT GREEN GLOW */
     .heroBackgroundGlow {
       position: absolute;
       top: -200px;
       left: -200px;
       width: 850px;
       height: 850px;
-     
       z-index: 0;
       pointer-events: none;
     }
 
-    /* 2. GRID OVERLAY */
     .grid {
       position: absolute;
       left: 0;
@@ -52,7 +95,6 @@ const HeroWrapper = styled(Box)`
       pointer-events: none;
     }
 
-    /* 3. BOTTOM GREEN WAVE */
     .greenWaveBg {
       position: absolute;
       bottom: 40px;
@@ -74,7 +116,6 @@ const HeroWrapper = styled(Box)`
       gap: 40px;
     }
 
-    /* LEFT SIDE CONTENT */
     .heroLeft {
       width: 55%;
       padding-top: 15px;
@@ -83,7 +124,7 @@ const HeroWrapper = styled(Box)`
       .yellowGraphicWrapper {
         position: relative;
         display: inline-block;
-        margin: 0 0 20px 140px; /* Offset margin-left shifts icon to center over heading */
+        margin: 0 0 20px 140px;
 
         .yellowGraphic {
           width: 52px;
@@ -93,7 +134,6 @@ const HeroWrapper = styled(Box)`
       }
     }
 
-    /* TITLE BOX & LAYOUT CONTROL */
     .heroTitleBox {
       text-align: left;
 
@@ -147,14 +187,12 @@ const HeroWrapper = styled(Box)`
       font-family: "Plus Jakarta Sans", sans-serif !important;
     }
 
-    /* RIGHT SIDE IMAGE */
     .heroRight {
       width: 45%;
       display: flex;
       justify-content: flex-end;
     }
 
-    /* 4. SEARCH BAR POSITIONING */
     .searchBarRow {
       position: relative;
       z-index: 20;
@@ -200,7 +238,6 @@ const HeroWrapper = styled(Box)`
     }
   }
 
-  /* MEDIA QUERIES */
   @media (max-width: 1200px) {
     .imageFrame {
       width: 430px;
@@ -344,69 +381,75 @@ const HeroWrapper = styled(Box)`
 `;
 
 const Hero = () => {
+  const { data: banners = [], isLoading } = useQuery({
+    queryKey: ["home", "banner"],
+    queryFn: fetchBanner,
+    retry: 1,
+  });
+
+  const activeBanner = banners[0] ?? {};
+  const description =
+    activeBanner.description || fallbackHeroData.description;
+  const imageSrc =
+    activeBanner.image || activeBanner.imageUrl || fallbackHeroData.image;
+
   return (
     <HeroWrapper>
       <Box className="heroSection">
-        {/* Background Radial Glow */}
         <div className="heroBackgroundGlow" />
-
-        {/* Grid Pattern Overlay */}
         <div className="grid" />
-
-        {/* Bottom Looping Green Line */}
         <img src={GreenWave} alt="" className="greenWaveBg" />
 
         <Container fixed>
-          <Box className="heroMainLayout">
-            {/* Top Row: Left Content & Right Image */}
-            <Box className="heroWrapper">
-              {/* LEFT COLUMN */}
-              <Box className="heroLeft">
-                <div className="yellowGraphicWrapper">
-                  <img src={YellowGraphic} alt="" className="yellowGraphic" />
-                </div>
+          {isLoading ? (
+            <HeroSkeleton />
+          ) : (
+            <Box className="heroMainLayout">
+              <Box className="heroWrapper">
+                <Box className="heroLeft">
+                  <div className="yellowGraphicWrapper">
+                    <img src={YellowGraphic} alt="" className="yellowGraphic" />
+                  </div>
 
-                {/* HEADING SECTION */}
-                <Box className="heroTitleBox">
-                  <Typography className="line1Text">
-                    {heroData.line1}
-                  </Typography>
-
-                  <Box className="line2Row">
-                    <Typography className="line2Text">
-                      {heroData.line2}
+                  <Box className="heroTitleBox">
+                    <Typography className="line1Text">
+                      {fallbackHeroData.line1}
                     </Typography>
-                    <WaveTitle
-                      mainTitle=""
-                      highlightTitle={heroData.highlight}
-                    />
+
+                    <Box className="line2Row">
+                      <Typography className="line2Text">
+                        {fallbackHeroData.line2}
+                      </Typography>
+                      <WaveTitle
+                        mainTitle=""
+                        highlightTitle={
+                          activeBanner.category || fallbackHeroData.highlight
+                        }
+                      />
+                    </Box>
+
+                    <Typography className="line3Text">
+                      {fallbackHeroData.line3}
+                    </Typography>
                   </Box>
 
-                  <Typography className="line3Text">
-                    {heroData.line3}
-                  </Typography>
+                  <Typography className="description">{description}</Typography>
                 </Box>
 
-                <Typography className="description">
-                  {heroData.description}
-                </Typography>
-              </Box>
-
-              {/* RIGHT COLUMN: Workers Image */}
-              <Box className="heroRight">
-                <Box className="imageFrame">
-                  <Box className="imageBox">
-                    <img src={HeroImage} alt="construction" />
+                <Box className="heroRight">
+                  <Box className="imageFrame">
+                    <Box className="imageBox">
+                      <img src={imageSrc} alt="construction" />
+                    </Box>
                   </Box>
                 </Box>
               </Box>
-            </Box>
 
-            {/* SEARCH BAR */}
-            <Box className="searchBarRow">
-              <SearchBar />
+              <Box className="searchBarRow">
+                <SearchBar />
+              </Box>
             </Box>
-          </Box>
+          )}
           <div className="right-middle-blur" />
         </Container>
       </Box>
