@@ -19,7 +19,7 @@ const bannerData = {
 const BannerWrapper = styled(Box)`
   padding: 60px 0;
   width: 100%;
-  margin-top: 40px;
+  /* margin-top: 40px; */
 
   .banner-container {
     position: relative;
@@ -149,7 +149,7 @@ const PostJobBanner = () => {
 
   return (
     <BannerWrapper>
-      <Container maxWidth="lg">
+      <Container fixed>
         <Box className="banner-container">
 
           <img

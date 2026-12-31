@@ -157,6 +157,10 @@ export const HomeWrapper = styled(Box)`
 
   /* ================= NEWS COMMON ================= */
 
+  .news, .news-details {
+    padding-top: 127px;
+  }
+
   .news {
     text-decoration: underline;
     text-decoration-color: #00CD64;
