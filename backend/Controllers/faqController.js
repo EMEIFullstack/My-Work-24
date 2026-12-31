@@ -1,4 +1,4 @@
-const Faq = require("../models/faqModel");
+const Faq = require("../Models/faqModel");
 const mongoose = require("mongoose");
 
 // Create FAQ

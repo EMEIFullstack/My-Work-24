@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const faqController = require("../controllers/faqController");
+const faqController = require("../Controllers/faqController");
 
 router.post("/", faqController.createFaq);
 router.get("/", faqController.getAllFaqs);

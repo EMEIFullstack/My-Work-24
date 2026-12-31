@@ -1,4 +1,4 @@
-const HowItWorks = require("../models/howItWorksModel");
+const HowItWorks = require("../Models/howItWorksModel");
 const mongoose = require("mongoose");
 
 // GET all How It Works steps
