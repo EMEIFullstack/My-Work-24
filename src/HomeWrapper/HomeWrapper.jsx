@@ -168,6 +168,7 @@ export const HomeWrapper = styled(Box)`
     display: flex;
     flex-wrap: wrap;
     gap: 33px;
+    padding-bottom: 26px;
   }
 
   .news-card {
