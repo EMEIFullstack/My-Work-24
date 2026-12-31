@@ -1,149 +1,112 @@
+
+import React from "react";
 import {
-  Paper,
-  Typography,
   Box,
-  IconButton,
+  Typography,
   TextField,
-  styled,
-  Container,
+  InputAdornment,
+  Paper,
 } from "@mui/material";
+import { styled } from "@mui/material/styles";
 
-import RemoveIcon from "@mui/icons-material/Remove";
-import AddIcon from "@mui/icons-material/Add";
+const Step5Wrapper = styled(Box)(({ theme }) => ({
+  width: "100%",
+  maxWidth: "650px",
+  margin: "0 auto",
 
-const Step5Wrapper = styled(Box)`
-  width: 100%;
+  "& .step-card": {
+    padding: "35px",
+    borderRadius: "18px",
+    border: "1px solid #e5eee8",
+    background: "#ffffff",
+    boxShadow: "0 8px 30px rgba(0,0,0,0.04)",
+  },
 
-  .quantityCard {
-   width: 100%;
-    max-width: 1137px;
-    min-height: 240px;
-    margin: 0 auto;
+  "& .step-title": {
+    fontSize: "24px",
+    fontWeight: 700,
+    color: "#061418",
+    marginBottom: "10px",
+  },
 
-    padding: 24px 26px !important;
+  "& .step-description": {
+    fontSize: "15px",
+    color: "#788896",
+    marginBottom: "28px",
+  },
 
-    box-sizing: border-box;
+  "& .quantity-input": {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: "12px",
+      background: "#f9fcfa",
+      fontSize: "17px",
 
-    border: 1px solid #aeb7b2 !important;
-    border-radius: 14px !important;
+      "&.Mui-focused fieldset": {
+        borderColor: "#00c967",
+      },
+    },
+  },
 
-    background: rgba(255, 255, 255, 0.85) !important;
-  }
+  "& .helper-text": {
+    marginTop: "12px",
+    color: "#89969a",
+    fontSize: "13px",
+  },
 
-  .quantityTitle {
-    font-family: "Montserrat";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 29px;
-    text-align: center;
-    text-transform: capitalize;
-    color: #061418;
-     margin: 40px 0!important;
+  [theme.breakpoints.down("sm")]: {
+    "& .step-card": {
+      padding: "22px 18px",
+    },
 
-  }
+    "& .step-title": {
+      fontSize: "20px",
+    },
+  },
+}));
 
-  .quantityControl {
-    display: flex;
+const Step5 = ({ value = "", onChange }) => {
+  const handleQuantityChange = (event) => {
+    const inputValue = event.target.value;
 
-    align-items: center;
-    justify-content: center;
-
-    gap: 6px;
-  }
-
-  .quantityButton {
-    width: 40px !important;
-    height: 40px !important;
-
-    border: 1px solid #aeb7b2 !important;
-
-    border-radius: 6px !important;
-
-    svg {
-      width: 18px;
-      height: 18px;
-    }
-  }
-
-  .quantityInput {
-    width: 130px;
-    
-    .MuiInputBase-input {
-      padding: 12px;
-
-      text-align: center;
-
-      font-size: 16px;
-
-
-       &::placeholder {
-      color: #061418 !important;
-      opacity: 1 !important;
-      font-family: "Inter";
-      font-style: normal;
-      font-weight: 500;
-      font-size: 16px;
-      line-height: 23px !important;
-    }
-  }
-`;
-
-const Step5 = ({ value, onChange }) => {
-  const decrease = () => {
-    const currentValue = Number(value) || 0;
-
-    if (currentValue > 1) {
-      onChange(currentValue - 1);
+    // Allow only positive numbers and decimals
+    if (inputValue === "" || /^\d*\.?\d*$/.test(inputValue)) {
+      onChange(inputValue);
     }
   };
 
-  const increase = () => {
-    const currentValue = Number(value) || 0;
-    onChange(currentValue + 1);
-  };
   return (
-    <Container>
     <Step5Wrapper>
-      <Paper elevation={0} className="quantityCard">
-        <Typography className="quantityTitle">
-          What Flooring Work Needs To Be Done?
+      <Paper elevation={0} className="step-card">
+        <Typography className="step-title">
+          How much area needs cleaning?
         </Typography>
 
-        <Box className="quantityControl">
-          <IconButton className="quantityButton" onClick={decrease}>
-            <RemoveIcon />
-          </IconButton>
+        <Typography className="step-description">
+          Please enter the total area you want us to clean.
+        </Typography>
 
-          <TextField
-            size="small"
-            value={value}
-            placeholder="Enter number"
-            onChange={(event) => {
-              const inputValue = event.target.value;
+        <TextField
+          fullWidth
+          className="quantity-input"
+          label="Enter quantity"
+          placeholder="e.g. 120"
+          type="text"
+          value={value}
+          onChange={handleQuantityChange}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                Area
+              </InputAdornment>
+            ),
+          }}
+        />
 
-              // Allow empty field
-              if (inputValue === "") {
-                onChange("");
-                return;
-              }
-
-              const number = Number(inputValue);
-
-              if (number >= 1) {
-                onChange(number);
-              }
-            }}
-            className="quantityInput"
-          />
-
-          <IconButton className="quantityButton" onClick={increase}>
-            <AddIcon />
-          </IconButton>
-        </Box>
+        <Typography className="helper-text">
+          Enter the approximate total floor area. You can use decimals if needed.
+        </Typography>
       </Paper>
     </Step5Wrapper>
-    </Container>
   );
 };
 
