@@ -87,7 +87,7 @@ function News() {
         <img src={image3} alt="" className='green'/>
         <img src={green} alt="" className='gr'/>
         <Container fixed>
-            <Typography variant='h3' align='center' className='news'>
+            <Typography variant='h3' align='center' className='news-page'>
                 News
             </Typography>
             <Typography variant='body1' align='center'>

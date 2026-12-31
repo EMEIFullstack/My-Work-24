@@ -157,9 +157,6 @@ export const HomeWrapper = styled(Box)`
 
   /* ================= NEWS COMMON ================= */
 
-  .news, .news-details {
-    padding-top: 127px;
-  }
 
   .news {
     text-decoration: underline;
@@ -189,7 +186,7 @@ export const HomeWrapper = styled(Box)`
   .news-page {
     width: 100%;
     position: relative;
-    padding-top: 100px;
+    padding-top: 100px !important;
     box-sizing: border-box;
   }
 
@@ -217,7 +214,7 @@ export const HomeWrapper = styled(Box)`
   .news-details-page {
     width: 100%;
     position: relative;
-    padding-top: 100px;
+    padding-top: 100px !important;
     box-sizing: border-box;
   }
 
