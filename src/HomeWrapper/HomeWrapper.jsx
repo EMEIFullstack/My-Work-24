@@ -2,41 +2,51 @@
 import styled from "@emotion/styled";
 import { Box } from "@mui/material";
 
-
 export const HomeWrapper = styled(Box)`
 
-p{
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+
+  /* ================= COMMON STYLES ================= */
+
+  p {
     font-size: 16px;
     color: #64757A;
     max-width: 40%;
     padding: 14px 0;
-    text-align: center !important;
+    text-align: center;
     margin: 0 auto;
-}
+    line-height: 1.6;
+  }
 
-h3{
+  h3 {
     font-style: normal;
     font-weight: 800;
     font-size: 42px;
-}
+    line-height: 1.2;
+  }
 
-.span{
+  .span {
     text-decoration: underline;
     text-decoration-style: wavy;
     text-decoration-color: #00CD64;
     color: #00CD64;
-}
+  }
 
-.details-description {
+  .details-description {
     text-align: left !important;
     max-width: 68%;
-}
+  }
 
-section.related-section {
+  /* ================= ACCORDION ================= */
+
+  section.related-section {
     padding: 89px 0;
-}
+  }
 
-.accordion{
+  .accordion {
     margin-bottom: 15px !important;
     padding: 24px 32px;
     background: rgba(255, 255, 255, 0.7);
@@ -44,72 +54,83 @@ section.related-section {
     backdrop-filter: blur(8px);
     border-radius: 30px !important;
     border: 1px solid #1A1C1E;
-}
+  }
 
-.accordion-summary, .accordion-details{
+  .accordion-summary,
+  .accordion-details {
     padding: 0;
-}
+  }
 
-h4{
+  h4 {
     font-style: normal !important;
     font-weight: 700 !important;
     font-size: 18px !important;
-}
+  }
 
-p.para{
+  p.para {
     margin: 0;
     text-align: left !important;
     max-width: 100%;
-}
+  }
 
+  /* ================= IMAGES ================= */
 
-img{
-    position: relative;
-}
+  img {
+    max-width: 100%;
+  }
 
-.image{
+  .image {
     position: absolute;
     left: 0;
     top: 0;
     transform: translate(-6%, -14%);
-}
+  }
 
-img.gr {
+  img.gr {
     position: absolute;
     right: 0;
     top: 0;
     transform: translate(0, 69%);
-}
+  }
 
-img.yellow {
+  img.yellow {
     position: absolute;
     right: 0;
     top: 0;
     transform: translate(0, 100%);
-}
+  }
 
-img.graphic {
+  img.graphic {
     position: absolute;
     right: 0;
     bottom: 0;
     transform: translate(0, 200%);
-}
+  }
 
-img.green {
+  img.green {
     position: absolute;
     left: 0;
     top: 0;
     transform: translate(0, 35%);
-}
+  }
 
-img.shape {
+  img.shape {
     position: absolute;
     left: 0;
     bottom: 0;
     transform: translate(0, 200%);
-}
+  }
 
-.card{
+  img.elipse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(16%, -12%);
+  }
+
+  /* ================= CARDS ================= */
+
+  .card {
     background: rgba(255, 255, 255, 0.7);
     border: 1px solid #D6E8E8;
     box-shadow: none;
@@ -117,145 +138,211 @@ img.shape {
     border-radius: 30px;
     margin-right: 30px;
     max-width: 100%;
-    /* height: 481px; */
-}
+  }
 
-.card-content{
+  .card-content {
     padding: 27px 34px;
-}
+  }
 
-.flex{
+  .flex {
     display: flex;
-}
+  }
 
-.description {
+  .description {
     max-width: 93%;
     margin: 0;
     text-align: left !important;
     padding: 0;
-}
+  }
 
-.news{
+  /* ================= NEWS COMMON ================= */
+
+
+  .news {
     text-decoration: underline;
     text-decoration-color: #00CD64;
     text-decoration-style: wavy;
-}
+  }
 
-.news-flex{
+  .news-flex {
     display: flex;
     flex-wrap: wrap;
-}
+    gap: 33px;
+  }
 
-.news-card{
+  .news-card {
     background: rgba(255, 255, 255, 0.7);
     border: 1px solid #D6E8E8;
     box-shadow: none;
     backdrop-filter: blur(8px);
-    /* Note: backdrop-filter has minimal browser support */
     border-radius: 30px;
-    width: calc(91% / 3);
-    margin-right: 33px;
-    margin-bottom: 33px;
-}
+    width: calc((100% - 66px) / 3);
+    margin: 0;
+    box-sizing: border-box;
+  }
 
-img.elipse {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(16%, -12%);
-}
+  /* ================= NEWS PAGE ================= */
 
-.search{
+  .news-page {
+    width: 100%;
+    position: relative;
+    padding-top: 100px !important;
+    box-sizing: border-box;
+  }
+
+  .news-section {
+    width: 100%;
+    padding: 72px 0;
+    box-sizing: border-box;
+  }
+
+  .news-page .news-heading {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .news-page .news-heading h3 {
+    margin: 0;
+  }
+
+  .news-page .news-heading p {
+    max-width: 60%;
+  }
+
+  /* ================= NEWS DETAILS PAGE ================= */
+
+  .news-details-page {
+    width: 100%;
+    position: relative;
+    padding-top: 100px !important;
+    box-sizing: border-box;
+  }
+
+  .news-details-page .details-description {
+    max-width: 100%;
+  }
+
+  .news-details-page .details-content {
+    width: 100%;
+    position: relative;
+  }
+
+  .news-details-page .details-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  /* ================= DASHBOARD ================= */
+
+  .dashboard-page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    padding: 30px;
+    box-sizing: border-box;
+  }
+
+  .dashboard-page p {
+    max-width: 100%;
+    text-align: left;
+    margin: 0;
+  }
+
+  .dashboard-page .dashboard-heading {
+    margin-bottom: 30px;
+  }
+
+  .dashboard-page .dashboard-content {
+    width: 100%;
+  }
+
+  .dashboard-page .dashboard-card {
+    background: #FFFFFF;
+    border: 1px solid #D6E8E8;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0px 20px 50px rgba(17, 129, 71, 0.04);
+  }
+
+  /* ================= SEARCH ================= */
+
+  .search {
     position: relative;
     text-align: center;
-    padding: 44px 0;
-}
+    padding-bottom: 44px;
+    width: 100%;
+  }
 
-.input {
+  .input {
     background: #FFFFFF;
     border: 1px solid #D6E8E8;
     box-shadow: 0px 60px 78.7px rgba(17, 129, 71, 0.06);
-    -webkit-backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-radius: 47px;
-    width: 678px;
+    width: 100%;
+    max-width: 678px;
     height: 83px;
     font-size: 16px;
-    padding-left: 29px;
+    padding: 0 155px 0 29px;
+    box-sizing: border-box;
     outline: none;
-}
+  }
 
-.input::placeholder{
+  .input::placeholder {
     color: #C7C7C7;
-    overflow: hidden; /* Ensures the content is not revealed until the animation */
-    /* border-right:  solid orange; */
-    white-space: nowrap; /* Keeps the content on a single line */
-    margin: 0 auto; /* Gives that scrolling effect as the typing happens */
-    letter-spacing: .15em; /* Adjust as needed */
-    animation: 
-        typing 3.5s steps(40, end),
-        blink-caret .75s step-end infinite;
-}
+    white-space: nowrap;
+    letter-spacing: .05em;
+  }
 
-.search_btn {
+  .search_btn {
     border: 1px solid black;
-    padding: 17px 32px;
+    padding: 17px 25px;
     border-radius: 63px;
     color: black;
     position: absolute;
-    left: 68%;
-    top: 34%;
+    right: max(calc((100% - 678px) / 2 + 12px), 12px);
+    top: 10%;
     text-transform: capitalize;
     font-size: 16px;
     width: 109px;
     height: 54px;
-}
+    cursor: pointer;
+  }
 
-/* The typing effect */
-@keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
-}
+  /* ================= DATE ================= */
 
-/* The typewriter cursor effect */
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: orange; }
-}
-
-.parent-box {
+  .parent-box {
     display: inline-flex;
     align-items: baseline;
     gap: 40px;
     padding: 23px 0;
-}
+  }
 
-h5{
+  h5 {
     font-style: normal;
     font-weight: 700;
     font-size: 24px;
     margin: 19px 0;
-}
+  }
 
-.date{
+  .date {
     font-family: 'Inter', sans-serif;
     font-style: normal;
     font-weight: 600;
     font-size: 14px;
     color: #00CD64;
-}
+  }
 
-.news-section{
-    padding: 72px 0;
-}
+  /* ================= BUTTON ================= */
 
-.button{
+  .button {
     display: flex;
     justify-content: center;
-}
+  }
 
-.btn{
+  .btn {
     width: 199px;
     height: 59px;
     background: #00CD64;
@@ -264,11 +351,123 @@ h5{
     cursor: pointer;
     color: #FFF;
     text-transform: capitalize;
-}
+    transition: all 0.5s;
+  }
 
-.btn:hover{
+  .btn:hover {
     background-color: #1A1C1E;
     color: #FFF;
-    transition: all 0.5s;
-}
-`
+  }
+
+  /* ================= TABLET ================= */
+
+  @media (max-width: 992px) {
+
+    .news-card {
+      width: calc((100% - 33px) / 2);
+    }
+
+    p {
+      max-width: 70%;
+    }
+
+    h3 {
+      font-size: 36px;
+    }
+
+    .dashboard-page {
+      padding: 24px;
+    }
+
+  }
+
+  /* ================= MOBILE ================= */
+
+  @media (max-width: 600px) {
+
+    .news-page,
+    .news-details-page {
+      padding-top: 80px;
+    }
+
+    .news-section {
+      padding: 50px 0;
+    }
+
+    .news-card {
+      width: 100%;
+    }
+
+    .news-flex {
+      gap: 20px;
+    }
+
+    h3 {
+      font-size: 30px;
+    }
+
+    p {
+      max-width: 95%;
+      font-size: 14px;
+    }
+
+    .details-description {
+      max-width: 100%;
+    }
+
+    .card {
+      margin-right: 0;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .accordion {
+      padding: 20px;
+      border-radius: 20px !important;
+    }
+
+    .input {
+      height: 65px;
+      padding-left: 18px;
+      padding-right: 115px;
+      font-size: 13px;
+    }
+
+    .search_btn {
+      width: 95px;
+      height: 45px;
+      padding: 10px;
+      font-size: 14px;
+      top: 10%;
+    }
+
+    .parent-box {
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    h5 {
+      font-size: 20px;
+    }
+
+    section.related-section {
+      padding: 50px 0;
+    }
+
+    .dashboard-page {
+      padding: 16px;
+    }
+
+    .dashboard-page .dashboard-card {
+      padding: 16px;
+    }
+
+    .news-page .news-heading p {
+      max-width: 95%;
+    }
+
+  }
+
+`;

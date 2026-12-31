@@ -15,7 +15,30 @@ import workJob from "../../assets/icons/work-job.png";
 import workClient from "../../assets/icons/work-client.png";
 
 import womanImg from "../../assets/woman.png";
-import SectionHeading from "../../Components/SectionHeading/SectionHeading";
+
+
+
+// Local heading component: avoids the unresolved SectionHeading import.
+const SectionHeading = ({ line2, highlight }) => (
+  <Box sx={{ mb: 1 }}>
+    <Typography
+      component="h2"
+      sx={{
+        m: 0,
+        color: "#0a171c",
+        fontSize: { xs: "30px", sm: "36px", md: "42px" },
+        lineHeight: 1.15,
+        fontWeight: 800,
+        letterSpacing: "-1px",
+      }}
+    >
+      {line2}{" "}
+      <Box component="span" sx={{ color: "#00c853" }}>
+        {highlight}
+      </Box>
+    </Typography>
+  </Box>
+);
 
 /* =========================
    COLOR TOKENS
@@ -668,7 +691,7 @@ const HowItWorkWrapper = styled(Box)`
    COMPONENT
 ========================= */
 
-const HowItWorks = () => {
+const HowItWork = () => {
   const { heading, subtitle, steps, job, applicants, image } = sectionData;
 
   return (
@@ -775,4 +798,4 @@ const HowItWorks = () => {
   );
 };
 
-export default HowItWorks;
+export default HowItWork;

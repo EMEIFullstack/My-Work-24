@@ -29,7 +29,7 @@ function NewsDetails() {
             <Container fixed>
         {/* <img src={yellow} alt="" className='left'/>
                 <img src={green} alt="" className='right'/> */}
-        <Typography variant='h3' className='news-details' align='left'>Lorem ipsum dolor sit amet consectetur. Massa eu sed sit feugiat bibendum nibh in. A ut amet ut nunc cras morbi. Aliquam ac velit sed.</Typography>
+        <Typography variant='h3' className='news-details-page' align='left'>Lorem ipsum dolor sit amet consectetur. Massa eu sed sit feugiat bibendum nibh in. A ut amet ut nunc cras morbi. Aliquam ac velit sed.</Typography>
         <Box className='parent-box'>
             <Box className='child-box'>
                 <Typography variant='body' className='p'><span><img src={small} alt="Small Image" /></span>Abram George</Typography>

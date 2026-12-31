@@ -312,7 +312,7 @@ const footerLanguage = {
 const Footer = () => {
   return (
     <Box sx={footerWrapper}>
-      <Container maxWidth="xl">
+      <Container fixed>
 
         {/* =====================================================
             TOP FOOTER
