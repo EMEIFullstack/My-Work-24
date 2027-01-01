@@ -22,7 +22,6 @@ import MyJobProjectOverview from "./Dashboard/MyJobProjectOverview";
 import MyJobProjectProposal from "./Dashboard/MyJobProjectProposal";
 import MyJobProjectMessage from "./Dashboard/MyJobProjectMessage";
 import Newsfaq from "./Components/Newsfaq/Newsfaq";
-import PostJobBanner from "./Components/PostJobBanner/PostJobBanner";
 import SearchPage from "./pages/SearchPage/SearchPage";
 
 function App() {
@@ -36,7 +35,6 @@ function App() {
             <>
               <Home />
               <ServicesSection />
-              <PostJobBanner/>
               <HowItWork />
               <Newsfaq/>
             </>
