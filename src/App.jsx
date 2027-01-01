@@ -23,7 +23,7 @@ import MyJobProjectProposal from "./Dashboard/MyJobProjectProposal";
 import MyJobProjectMessage from "./Dashboard/MyJobProjectMessage";
 import Newsfaq from "./Components/Newsfaq/Newsfaq";
 import PostJobBanner from "./Components/PostJobBanner/PostJobBanner";
-// import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import SearchPage from "./pages/SearchPage/SearchPage";
 
 function App() {
   return (
@@ -45,6 +45,7 @@ function App() {
         <Route path="/news" element={<News />} />
         <Route path="/details" element={<NewsDetails />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/windowcleaning" element={<WindowCleaning />} />
         <Route path="/subscription" element={<Subscription />} />
         <Route path="/signup" element={<Signup />} />
