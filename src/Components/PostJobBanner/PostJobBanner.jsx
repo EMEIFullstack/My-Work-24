@@ -19,8 +19,8 @@ const bannerData = {
 const BannerWrapper = styled(Box)`
   padding: 60px 0;
   width: 100%;
-  margin-top: 40px;
-  margin-right: 20px;
+  /* margin-top: 40px;
+  margin-right: 20px; */
 
   .banner-container {
     position: relative; /* <-- Keeps the image trapped inside! */
