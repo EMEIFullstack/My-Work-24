@@ -3,6 +3,10 @@ import React from "react";
 import { Box, Container, Typography, Button, styled } from "@mui/material";
 
 // If watermark.png is inside src/assets/
+
+import React from "react";
+import { Box, Container, Typography, Button, styled } from "@mui/material";
+
 import watermarkImg from "../../assets/watermark.png";
 
 const bannerGreen = "#4cd88b";
@@ -23,6 +27,11 @@ const BannerWrapper = styled(Box)`
 
   .banner-container {
     position: relative;
+  margin-top: 40px;
+  margin-right: 20px;
+
+  .banner-container {
+    position: relative; /* <-- Keeps the image trapped inside! */
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -31,6 +40,12 @@ const BannerWrapper = styled(Box)`
     border-radius: 24px;
     background-color: ${bannerGreen};
     min-height: 220px;
+
+    padding: 40px 60px;
+    border-radius: 24px;
+    background-color: ${bannerGreen};
+    
+
   }
 
   .watermark-img {
@@ -42,6 +57,8 @@ const BannerWrapper = styled(Box)`
     max-width: 45%;
     object-fit: contain;
     object-position: right center;
+    top: 10;
+   
     pointer-events: none;
     z-index: 1;
   }
@@ -52,6 +69,7 @@ const BannerWrapper = styled(Box)`
     z-index: 2;
   }
 
+  
   .banner-title {
     font-weight: 800;
     font-size: 36px;
@@ -64,6 +82,8 @@ const BannerWrapper = styled(Box)`
     text-decoration: underline wavy #ffffff;
     text-underline-offset: 8px;
     text-decoration-thickness: 3px;
+    text-underline-offset: 8px; 
+    text-decoration-thickness: 3px; 
   }
 
   .banner-desc {
@@ -93,6 +113,9 @@ const BannerWrapper = styled(Box)`
     &:hover {
       background-color: #f1f1f1;
       box-shadow: none;
+    
+    &:hover {
+      background-color: #f1f1f1;
     }
   }
 
@@ -167,6 +190,20 @@ const PostJobBanner = () => {
               </span>
             </Typography>
 
+  const { titlePart1, titleHighlight, description, buttonText } = bannerData;
+
+  return (
+    <BannerWrapper>
+      <Container>
+        <Box className="banner-container">
+          
+          {/* Brought your original image tag back! */}
+          <img src={watermarkImg} alt="background pattern" className="watermark-img" />
+          
+          <Box className="banner-content">
+            <Typography variant="h3" className="banner-title">
+              {titlePart1} <span className="span-white">{titleHighlight}</span>
+            </Typography>
             <Typography variant="body1" className="banner-desc">
               {description}
             </Typography>
@@ -178,6 +215,9 @@ const PostJobBanner = () => {
             </Button>
           </Box>
 
+            <Button className="banner-btn">{buttonText}</Button>
+          </Box>
+          
         </Box>
       </Container>
     </BannerWrapper>

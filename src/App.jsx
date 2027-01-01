@@ -23,6 +23,7 @@ import MyJobProjectProposal from "./Dashboard/MyJobProjectProposal";
 import MyJobProjectMessage from "./Dashboard/MyJobProjectMessage";
 import Newsfaq from "./Components/Newsfaq/Newsfaq";
 import PostJobBanner from "./Components/PostJobBanner/PostJobBanner";
+// import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
